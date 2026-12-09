@@ -31,14 +31,17 @@
 }
 </script>
 <style>
+  :root { --amarelo: #ffc800; --vermelho: #ff0000; --fundo: #0f0f12; --cartao: #1a1a20; --borda: #2a2a33; --texto: #f2f2f2; --muted: #bdbdc7; --cinza: #8a8a94; --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --ease-entrada: cubic-bezier(0.2, 0, 0, 1); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #0f0f12; color: #f2f2f2; line-height: 1.5; }
+  html { scroll-behavior: smooth; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #0f0f12; color: #f2f2f2; line-height: 1.5; padding-top: 56px; }
   header { text-align: center; padding: 48px 20px 32px; background: linear-gradient(180deg, #1b1b2e, #0f0f12); }
   header h1 { font-size: clamp(1.6rem, 5vw, 2.6rem); line-height: 1.2; }
   header h1 span { color: #ffc800; }
   header p { color: #bdbdc7; max-width: 640px; margin: 14px auto 0; }
-  .cta { display: inline-block; margin-top: 22px; background: #ff0000; color: #fff; text-decoration: none; font-weight: 700; padding: 12px 26px; border-radius: 999px; }
+  .cta { display: inline-block; margin-top: 22px; background: #ff0000; color: #fff; text-decoration: none; font-weight: 700; padding: 12px 26px; border-radius: 999px; transition: background .15s ease-out, transform .15s ease-out; }
   .cta:hover { background: #d90000; }
+  .cta:active { transform: scale(.97); }
   main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
   article.card { background: #1a1a20; border: 1px solid #2a2a33; border-radius: 16px; overflow: hidden; }
@@ -64,57 +67,132 @@
   .pontos ul { padding-left: 20px; color: #d8d8de; }
   .pontos li { margin-bottom: 8px; }
   .links { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0; }
-  .links a { display: inline-block; background: #ff0000; color: #fff; text-decoration: none; font-weight: 700; padding: 12px 22px; border-radius: 999px; }
+  .links a { display: inline-block; background: #ff0000; color: #fff; text-decoration: none; font-weight: 700; padding: 12px 22px; border-radius: 999px; transition: background .15s ease-out, transform .15s ease-out; }
+  .links a:hover { background: #d90000; }
+  .links a:active { transform: scale(.97); }
   .links a.ghost { background: transparent; border: 2px solid #ffc800; color: #ffc800; }
+  .links a.ghost:hover { background: #ffc800; color: #0f0f12; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @keyframes cardIn { from { opacity: 0; transform: translateY(16px) scale(.98); } to { opacity: 1; transform: none; } }
+  .topnav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: rgba(15, 15, 18, .92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid #2a2a33; }
+  .topnav-inner { max-width: 1100px; margin: 0 auto; padding: 0 16px; height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .logo { color: #ffc800; font-weight: 800; font-size: 1.15rem; text-decoration: none; letter-spacing: .01em; }
+  .logo span { color: #f2f2f2; font-weight: 600; }
+  .topnav .yt { background: #ff0000; color: #fff; text-decoration: none; font-weight: 700; font-size: .9rem; padding: 8px 16px; border-radius: 999px; transition: background .15s ease-out, transform .15s ease-out; }
+  .topnav .yt:hover { background: #d90000; }
+  .topnav .yt:active { transform: scale(.97); }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  @media (max-width: 600px) {
+    header { padding: 36px 16px 24px; }
+    main { padding: 20px 12px 40px; }
+    .grid { gap: 16px; }
+    .topnav .yt { padding: 7px 12px; font-size: .85rem; }
+    .logo { font-size: 1.05rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; }
+    article.card { opacity: 1 !important; }
+  }
+
+  /* Hero: lead (h1) primeiro, badges so fade, stagger 0/80/160ms */
+  header h1 { animation: fadeUp .5s var(--ease-out) both; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 18px; }
+  .badge { display: inline-block; font-size: .8rem; font-weight: 700; letter-spacing: .04em; padding: 6px 12px; border-radius: 999px; border: 1px solid #2a2a33; color: #bdbdc7; background: #1a1a20; animation: fadeUp .5s var(--ease-out) both; }
+  .badge.amarelo { background: #ffc800; color: #0f0f12; border-color: #ffc800; }
+  .badge:nth-child(2) { animation-delay: 80ms; }
+  .badge:nth-child(3) { animation-delay: 160ms; }
+  header p { animation: fadeUp .5s var(--ease-out) 120ms both; }
+  header .cta { animation: fadeUp .5s var(--ease-out) 200ms both; }
+  .hero-stats { margin-top: 18px; color: #8a8a94; font-size: .9rem; animation: fadeUp .5s var(--ease-out) 260ms both; }
+  .hero-stats strong { color: #ffc800; }
+  /* Busca + filtros */
+  .busca-area { max-width: 720px; margin: 0 auto 24px; }
+  #busca { width: 100%; padding: 12px 16px; border-radius: 999px; border: 1px solid #2a2a33; background: #1a1a20; color: #f2f2f2; font-size: 1rem; outline: none; transition: border-color .15s ease-out, box-shadow .15s ease-out; }
+  #busca:focus { border-color: #ffc800; box-shadow: 0 0 0 3px rgba(255, 200, 0, .25); }
+  .filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; justify-content: center; }
+  .filtro { border: 1px solid #2a2a33; background: #1a1a20; color: #bdbdc7; font-weight: 600; font-size: .9rem; padding: 8px 14px; border-radius: 999px; cursor: pointer; transition: background .15s ease-out, color .15s ease-out, border-color .15s ease-out, transform .15s ease-out; }
+  .filtro:hover { border-color: #ffc800; color: #f2f2f2; }
+  .filtro.ativo { background: #ffc800; border-color: #ffc800; color: #0f0f12; }
+  .filtro:active { transform: scale(.97); }
+  .contador { text-align: center; color: #8a8a94; font-size: .85rem; margin-top: 12px; }
+  .sem-resultado { text-align: center; color: #bdbdc7; margin-top: 16px; }
+  /* Cards: entrada em stagger (45ms, total 405ms), hover leve com gating */
+  article.card { opacity: 0; transition: transform .25s var(--ease-out), box-shadow .25s var(--ease-out), border-color .2s ease-out; }
+  article.card.visivel { animation: cardIn .38s var(--ease-out) var(--d, 0ms) both; }
+  article.card img { transition: transform .35s var(--ease-out); }
+  .tag { display: inline-block; background: #ffc800; color: #0f0f12; font-size: .75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; margin-left: 8px; vertical-align: middle; }
+  .dur { color: #8a8a94; font-size: .8rem; font-weight: 600; margin-left: 8px; white-space: nowrap; }
+  @media (hover: hover) and (pointer: fine) {
+    article.card:hover { transform: translateY(-4px); border-color: #ffc800; box-shadow: 0 12px 28px rgba(0, 0, 0, .45); }
+    article.card:hover img { transform: scale(1.05); }
+  }
 </style>
 </head>
 <body>
+<nav class="topnav"><div class="topnav-inner"><a class="logo" href="index.html">Curioso <span>Eli</span></a><a class="yt" href="https://www.youtube.com/@CuriosoEli">YouTube ↗</a></div></nav>
 <header>
   <h1>QualityCast #147<br><span>Dr. Thomaz Baesso</span></h1>
+  <div class="badges"><span class="badge amarelo">QualityCast #147</span><span class="badge">10 cortes</span><span class="badge">Dr. Thomaz Baesso</span></div>
   <p>Os 10 melhores cortes do episódio com o Dr. Thomaz Baesso: obesidade, menopausa, testosterona, nandrolona, gestrinona e bariátrica, direto do canal Curioso Eli. Cada corte virou um artigo com vídeo, imagem e os pontos principais.</p>
   <a class="cta" href="https://www.youtube.com/@CuriosoEli">Ver o canal no YouTube</a>
+  <p class="hero-stats"><strong>10</strong> cortes &nbsp;·&nbsp; <strong>10</strong> artigos com vídeo &nbsp;·&nbsp; <strong>1</strong> episódio</p>
 </header>
 <main>
+  <div class="busca-area">
+    <label class="sr-only" for="busca">Buscar corte por título ou tema</label>
+    <input id="busca" type="search" placeholder="Buscar por título ou tema… ex.: testosterona" autocomplete="off">
+    <div class="filtros" role="group" aria-label="Filtrar por assunto">
+      <button class="filtro ativo" type="button" data-filtro="Todos" aria-pressed="true">Todos</button>
+      <button class="filtro" type="button" data-filtro="Obesidade" aria-pressed="false">Obesidade</button>
+      <button class="filtro" type="button" data-filtro="Hormônios" aria-pressed="false">Hormônios</button>
+      <button class="filtro" type="button" data-filtro="Testosterona" aria-pressed="false">Testosterona</button>
+      <button class="filtro" type="button" data-filtro="Cirurgia" aria-pressed="false">Cirurgia</button>
+      <button class="filtro" type="button" data-filtro="Coração" aria-pressed="false">Coração</button>
+    </div>
+    <p class="contador" id="contador">Mostrando 10 de 10 cortes</p>
+    <p class="sem-resultado" id="sem-resultado" hidden>Nenhum corte encontrado. Tente outro termo ou limpe o filtro.</p>
+  </div>
   <div class="grid">
-    <article class="card">
+    <article class="card" data-topic="Obesidade" data-title="Uma vez obeso, sempre obeso" style="--d:0ms">
       <a href="artigos/corte-01-uma-vez-obeso-sempre-obeso.html"><img src="https://i.ytimg.com/vi/pb8Hf2hQZgU/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/pb8Hf2hQZgU/hqdefault.jpg'" alt="Uma vez obeso, sempre obeso" loading="lazy"></a>
-      <div class="card-body"><span class="num">CORTE 01</span><h2>Uma vez obeso, sempre obeso</h2><p>Dr. Thomaz Baesso explica por que a obesidade precisa ser tratada como doença crônica.</p><a href="artigos/corte-01-uma-vez-obeso-sempre-obeso.html">Ler o artigo →</a></div>
+      <div class="card-body"><span class="num">CORTE 01</span><span class="tag">Obesidade</span><span class="dur">⏱ 0:33</span><h2>Uma vez obeso, sempre obeso</h2><p>Dr. Thomaz Baesso explica por que a obesidade precisa ser tratada como doença crônica.</p><a href="artigos/corte-01-uma-vez-obeso-sempre-obeso.html">Ler o artigo →</a></div>
     </article>
-    <article class="card">
+    <article class="card" data-topic="Hormônios" data-title="Os critérios da reposição na menopausa" style="--d:45ms">
       <a href="artigos/corte-02-os-criterios-da-reposicao-na-menopausa.html"><img src="https://i.ytimg.com/vi/fWDeI8QN1oM/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/fWDeI8QN1oM/hqdefault.jpg'" alt="Os critérios da reposição na menopausa" loading="lazy"></a>
-      <div class="card-body"><span class="num">CORTE 02</span><h2>Os critérios da reposição na menopausa</h2><p>Quando a reposição hormonal faz sentido e quais critérios o médico avalia.</p><a href="artigos/corte-02-os-criterios-da-reposicao-na-menopausa.html">Ler o artigo →</a></div>
+      <div class="card-body"><span class="num">CORTE 02</span><span class="tag">Hormônios</span><span class="dur">⏱ 0:45</span><h2>Os critérios da reposição na menopausa</h2><p>Quando a reposição hormonal faz sentido e quais critérios o médico avalia.</p><a href="artigos/corte-02-os-criterios-da-reposicao-na-menopausa.html">Ler o artigo →</a></div>
     </article>
-    <article class="card">
+    <article class="card" data-topic="Cirurgia" data-title="Cirurgia plástica pode, comprimido não pode?" style="--d:90ms">
       <a href="artigos/corte-03-cirurgia-plastica-pode-comprimido-nao.html"><img src="https://i.ytimg.com/vi/-nyDi-Y3F_I/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/-nyDi-Y3F_I/hqdefault.jpg'" alt="Cirurgia plástica pode, comprimido não pode?" loading="lazy"></a>
-      <div class="card-body"><span class="num">CORTE 03</span><h2>Cirurgia plástica pode, comprimido não pode?</h2><p>O paradoxo dos tratamentos: o que é aceito e o que é condenado sem o mesmo critério.</p><a href="artigos/corte-03-cirurgia-plastica-pode-comprimido-nao.html">Ler o artigo →</a></div>
+      <div class="card-body"><span class="num">CORTE 03</span><span class="tag">Cirurgia</span><span class="dur">⏱ 0:39</span><h2>Cirurgia plástica pode, comprimido não pode?</h2><p>O paradoxo dos tratamentos: o que é aceito e o que é condenado sem o mesmo critério.</p><a href="artigos/corte-03-cirurgia-plastica-pode-comprimido-nao.html">Ler o artigo →</a></div>
     </article>
-    <article class="card">
+    <article class="card" data-topic="Obesidade" data-title="Obesidade como doença crônica" style="--d:135ms">
       <a href="artigos/corte-04-obesidade-como-doenca-cronica.html"><img src="https://i.ytimg.com/vi/oZsJmlR5GI8/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/oZsJmlR5GI8/hqdefault.jpg'" alt="Obesidade como doença crônica" loading="lazy"></a>
-      <div class="card-body"><span class="num">CORTE 04</span><h2>Obesidade como doença crônica</h2><p>Por que tratar a obesidade como doença crônica muda todo o tratamento.</p><a href="artigos/corte-04-obesidade-como-doenca-cronica.html">Ler o artigo →</a></div>
+      <div class="card-body"><span class="num">CORTE 04</span><span class="tag">Obesidade</span><span class="dur">⏱ 0:48</span><h2>Obesidade como doença crônica</h2><p>Por que tratar a obesidade como doença crônica muda todo o tratamento.</p><a href="artigos/corte-04-obesidade-como-doenca-cronica.html">Ler o artigo →</a></div>
     </article>
-    <article class="card">
+    <article class="card" data-topic="Hormônios" data-title="O estudo WHI e a urina de égua prenha" style="--d:180ms">
       <a href="artigos/corte-05-o-estudo-whi-e-a-urina-de-egua-prenha.html"><img src="https://i.ytimg.com/vi/O65MjfT4bM4/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/O65MjfT4bM4/hqdefault.jpg'" alt="O estudo WHI e a urina de égua prenha" loading="lazy"></a>
-      <div class="card-body"><span class="num">CORTE 05</span><h2>O estudo WHI e a urina de égua prenha</h2><p>A história por trás do estudo que mudou a reposição hormonal no mundo.</p><a href="artigos/corte-05-o-estudo-whi-e-a-urina-de-egua-prenha.html">Ler o artigo →</a></div>
+      <div class="card-body"><span class="num">CORTE 05</span><span class="tag">Hormônios</span><span class="dur">⏱ 1:12</span><h2>O estudo WHI e a urina de égua prenha</h2><p>A história por trás do estudo que mudou a reposição hormonal no mundo.</p><a href="artigos/corte-05-o-estudo-whi-e-a-urina-de-egua-prenha.html">Ler o artigo →</a></div>
     </article>
-    <article class="card">
+    <article class="card" data-topic="Hormônios" data-title="Nandrolona na artrose" style="--d:225ms">
       <a href="artigos/corte-06-nandrolona-na-artrose.html"><img src="https://i.ytimg.com/vi/P2y_fMsdots/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/P2y_fMsdots/hqdefault.jpg'" alt="Nandrolona na artrose" loading="lazy"></a>
-      <div class="card-body"><span class="num">CORTE 06</span><h2>Nandrolona na artrose</h2><p>O que o Dr. Thomaz diz sobre nandrolona no tratamento da artrose.</p><a href="artigos/corte-06-nandrolona-na-artrose.html">Ler o artigo →</a></div>
+      <div class="card-body"><span class="num">CORTE 06</span><span class="tag">Hormônios</span><span class="dur">⏱ 0:42</span><h2>Nandrolona na artrose</h2><p>O que o Dr. Thomaz diz sobre nandrolona no tratamento da artrose.</p><a href="artigos/corte-06-nandrolona-na-artrose.html">Ler o artigo →</a></div>
     </article>
-    <article class="card">
+    <article class="card" data-topic="Hormônios" data-title="Gestrinona na endometriose" style="--d:270ms">
       <a href="artigos/corte-07-gestrinona-na-endometriose.html"><img src="https://i.ytimg.com/vi/q4YfaPAHEQo/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/q4YfaPAHEQo/hqdefault.jpg'" alt="Gestrinona na endometriose" loading="lazy"></a>
-      <div class="card-body"><span class="num">CORTE 07</span><h2>Gestrinona na endometriose</h2><p>Gestrinona e endometriose: o que a ciência diz e o que é mito.</p><a href="artigos/corte-07-gestrinona-na-endometriose.html">Ler o artigo →</a></div>
+      <div class="card-body"><span class="num">CORTE 07</span><span class="tag">Hormônios</span><span class="dur">⏱ 0:41</span><h2>Gestrinona na endometriose</h2><p>Gestrinona e endometriose: o que a ciência diz e o que é mito.</p><a href="artigos/corte-07-gestrinona-na-endometriose.html">Ler o artigo →</a></div>
     </article>
-    <article class="card">
+    <article class="card" data-topic="Cirurgia" data-title="Ganhar peso para fazer bariátrica" style="--d:315ms">
       <a href="artigos/corte-08-ganhar-peso-para-fazer-bariatrica.html"><img src="https://i.ytimg.com/vi/58MOJYrt-VM/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/58MOJYrt-VM/hqdefault.jpg'" alt="Ganhar peso para fazer bariátrica" loading="lazy"></a>
-      <div class="card-body"><span class="num">CORTE 08</span><h2>Ganhar peso para fazer bariátrica</h2><p>O absurdo de precisar engordar para ter direito à cirurgia bariátrica.</p><a href="artigos/corte-08-ganhar-peso-para-fazer-bariatrica.html">Ler o artigo →</a></div>
+      <div class="card-body"><span class="num">CORTE 08</span><span class="tag">Cirurgia</span><span class="dur">⏱ 0:36</span><h2>Ganhar peso para fazer bariátrica</h2><p>O absurdo de precisar engordar para ter direito à cirurgia bariátrica.</p><a href="artigos/corte-08-ganhar-peso-para-fazer-bariatrica.html">Ler o artigo →</a></div>
     </article>
-    <article class="card">
+    <article class="card" data-topic="Testosterona" data-title="O gráfico em U da testosterona" style="--d:360ms">
       <a href="artigos/corte-09-o-grafico-em-u-da-testosterona.html"><img src="https://i.ytimg.com/vi/YMvZoagHjw0/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/YMvZoagHjw0/hqdefault.jpg'" alt="O gráfico em U da testosterona" loading="lazy"></a>
-      <div class="card-body"><span class="num">CORTE 09</span><h2>O gráfico em U da testosterona</h2><p>Nem baixa, nem alta demais: o ponto ideal da testosterona no gráfico em U.</p><a href="artigos/corte-09-o-grafico-em-u-da-testosterona.html">Ler o artigo →</a></div>
+      <div class="card-body"><span class="num">CORTE 09</span><span class="tag">Testosterona</span><span class="dur">⏱ 0:43</span><h2>O gráfico em U da testosterona</h2><p>Nem baixa, nem alta demais: o ponto ideal da testosterona no gráfico em U.</p><a href="artigos/corte-09-o-grafico-em-u-da-testosterona.html">Ler o artigo →</a></div>
     </article>
-    <article class="card">
+    <article class="card" data-topic="Coração" data-title="Exame de fisiculturista nível Olimpia" style="--d:405ms">
       <a href="artigos/corte-10-exame-de-fisiculturista-nivel-olimpia.html"><img src="https://i.ytimg.com/vi/JK-FauwRKhU/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/JK-FauwRKhU/hqdefault.jpg'" alt="Exame de fisiculturista nível Olimpia" loading="lazy"></a>
-      <div class="card-body"><span class="num">CORTE 10</span><h2>Exame de fisiculturista nível Olimpia</h2><p>O que o exame de um fisiculturista nível Olimpia revela sobre o coração.</p><a href="artigos/corte-10-exame-de-fisiculturista-nivel-olimpia.html">Ler o artigo →</a></div>
+      <div class="card-body"><span class="num">CORTE 10</span><span class="tag">Coração</span><span class="dur">⏱ 0:49</span><h2>Exame de fisiculturista nível Olimpia</h2><p>O que o exame de um fisiculturista nível Olimpia revela sobre o coração.</p><a href="artigos/corte-10-exame-de-fisiculturista-nivel-olimpia.html">Ler o artigo →</a></div>
     </article>
   </div>
 </main>
@@ -122,5 +200,48 @@
   <p>Curioso Eli — Cortes do QualityCast #147 com Dr. Thomaz Baesso.<br>
   Assista também no <a href="https://www.youtube.com/playlist?list=PLcxk0y5flMU0">YouTube: playlist completa</a> · <a href="https://www.youtube.com/@CuriosoEli">@CuriosoEli</a></p>
 </footer>
+<noscript><style>article.card { opacity: 1 !important; }</style></noscript>
+
+<script>
+(function () {
+  var cards = Array.prototype.slice.call(document.querySelectorAll('article.card'));
+  var busca = document.getElementById('busca');
+  var contador = document.getElementById('contador');
+  var semResultado = document.getElementById('sem-resultado');
+  var filtroAtual = 'Todos';
+  function aplicarFiltro() {
+    var termo = (busca.value || '').trim().toLowerCase();
+    var visiveis = 0;
+    cards.forEach(function (card) {
+      var titulo = (card.getAttribute('data-title') || '').toLowerCase();
+      var tema = card.getAttribute('data-topic') || '';
+      var okTema = filtroAtual === 'Todos' || tema === filtroAtual;
+      var okTermo = !termo || titulo.indexOf(termo) !== -1 || tema.toLowerCase().indexOf(termo) !== -1;
+      var mostrar = okTema && okTermo;
+      card.style.display = mostrar ? '' : 'none';
+      if (mostrar) visiveis += 1;
+    });
+    contador.textContent = visiveis === 10 ? 'Mostrando 10 de 10 cortes' : 'Mostrando ' + visiveis + ' de 10 cortes';
+    semResultado.hidden = visiveis !== 0;
+  }
+  busca.addEventListener('input', aplicarFiltro);
+  document.querySelectorAll('.filtro').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.filtro').forEach(function (b) { b.classList.remove('ativo'); b.setAttribute('aria-pressed', 'false'); });
+      btn.classList.add('ativo');
+      btn.setAttribute('aria-pressed', 'true');
+      filtroAtual = btn.getAttribute('data-filtro');
+      aplicarFiltro();
+    });
+  });
+  // Reveal ao rolar: IntersectionObserver, com fallback (tudo visivel) sem ele.
+  function revelarTodos() { cards.forEach(function (c) { c.classList.add('visivel'); }); }
+  if (!('IntersectionObserver' in window)) { revelarTodos(); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visivel'); io.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  cards.forEach(function (c) { io.observe(c); });
+})();
+</script>
 </body>
 </html>
