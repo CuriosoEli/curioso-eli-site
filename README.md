@@ -1,8 +1,10 @@
 # Site do Curioso Eli — QualityCast #147
 
-Site estático (um arquivo só, `index.html`) com os 10 cortes do QualityCast #147
-com o Dr. Thomaz Baesso, embutidos do YouTube, com título, descrição e dados
-estruturados (JSON-LD VideoObject) para o Google indexar.
+Site estático com os 10 cortes do QualityCast #147 com o Dr. Thomaz Baesso.
+A página inicial lista os 10 cortes e cada corte tem sua própria página de
+artigo em `artigos/`, com texto, imagem do vídeo, vídeo embutido do YouTube,
+pontos principais e dados estruturados (JSON-LD Article + VideoObject) para o
+Google indexar. `sitemap.xml` e `robots.txt` incluídos.
 
 ## Conteúdo
 
